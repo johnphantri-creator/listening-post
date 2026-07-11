@@ -1,0 +1,2000 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Listening Post — a field station for people starting out with AI coding</title>
+<meta name="description" content="Seven interactive channels teach the actual mechanics of AI-assisted coding — prompting, tools, agent loops, context, skills and extensions, permissions, and verification — plus a running log of what's genuinely free to use right now." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Listening Post — a field station for people starting out with AI coding" />
+<meta property="og:description" content="Seven interactive channels teach the actual mechanics of AI-assisted coding — prompting, tools, agent loops, context, skills and extensions, permissions, and verification — plus a running log of what's genuinely free to use right now." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%A1%3C/text%3E%3C/svg%3E" />
+<style>
+/* ============ TOKENS ============
+   Subject: a listening post that stays tuned to what's actually free and
+   useful in AI-assisted coding right now, and teaches the fundamentals
+   while it's at it. Two accents carry two different things on purpose:
+   amber = the human/learning voice, signal-teal = the live machine feed. */
+:root{
+  --ground:#0a0f16;
+  --ground-rgb:10,15,22;
+  --panel:#121a24;
+  --panel-2:#0e151f;
+  --line:rgba(224,232,240,.12);
+  --line-soft:rgba(224,232,240,.07);
+  --ink-hi:#eef3f6;
+  --ink-lo:#8fa0ac;
+  --ink-faint:#546069;
+  --amber:#e8a457;
+  --amber-dim:#8a672f;
+  --signal:#52d1c2;
+  --signal-dim:#2f7c72;
+  --bad:#d97066;
+
+  --font-display:Charter,'Iowan Old Style','Source Serif Pro',Georgia,Cambria,serif;
+  --font-body:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --font-mono:ui-monospace,'Cascadia Code','SF Mono',Consolas,'Liberation Mono',monospace;
+
+  --fs-cap:.72rem;
+  --fs-sm:.875rem;
+  --fs-body:1.02rem;
+  --fs-lead:1.2rem;
+  --fs-h3:1.35rem;
+  --fs-h2:clamp(1.7rem,3.2vw,2.35rem);
+  --fs-display:clamp(2.6rem,7vw,4.6rem);
+
+  --pad:clamp(1.25rem,5vw,3rem);
+  --maxw:1080px;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --ground:#eef1f2;
+    --ground-rgb:238,241,242;
+    --panel:#ffffff;
+    --panel-2:#e5e9ea;
+    --line:rgba(15,25,32,.12);
+    --line-soft:rgba(15,25,32,.07);
+    --ink-hi:#10171d;
+    --ink-lo:#4d5a62;
+    --ink-faint:#8b969c;
+    --amber:#a8621f;
+    --amber-dim:#c99257;
+    --signal:#0f7a6e;
+    --signal-dim:#5aada3;
+    --bad:#b23b30;
+    color-scheme: light;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0a0f16; --ground-rgb:10,15,22; --panel:#121a24; --panel-2:#0e151f;
+  --line:rgba(224,232,240,.12); --line-soft:rgba(224,232,240,.07);
+  --ink-hi:#eef3f6; --ink-lo:#8fa0ac; --ink-faint:#546069;
+  --amber:#e8a457; --amber-dim:#8a672f; --signal:#52d1c2; --signal-dim:#2f7c72; --bad:#d97066;
+  color-scheme: dark;
+}
+:root[data-theme="light"]{
+  --ground:#eef1f2; --ground-rgb:238,241,242; --panel:#ffffff; --panel-2:#e5e9ea;
+  --line:rgba(15,25,32,.12); --line-soft:rgba(15,25,32,.07);
+  --ink-hi:#10171d; --ink-lo:#4d5a62; --ink-faint:#8b969c;
+  --amber:#a8621f; --amber-dim:#c99257; --signal:#0f7a6e; --signal-dim:#5aada3; --bad:#b23b30;
+  color-scheme: light;
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html{background:var(--ground);}
+body{
+  margin:0; color:var(--ink-hi);
+  font-family:var(--font-body); font-size:var(--fs-body); line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,p,ul,ol,figure{margin:0;}
+h1,h2,h3{text-wrap:balance; font-family:var(--font-display); font-weight:600; letter-spacing:-.01em;}
+a{color:var(--amber);}
+button{font-family:inherit;}
+input,textarea{font-family:inherit;}
+::selection{background:var(--signal); color:var(--panel-2);}
+:focus-visible{outline:2px solid var(--signal); outline-offset:2px;}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important;}
+}
+
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 var(--pad);}
+section{position:relative; padding:clamp(3.5rem,9vw,6.5rem) 0; border-top:1px solid var(--line);}
+
+.eyebrow{
+  font-family:var(--font-mono); font-size:var(--fs-cap); letter-spacing:.12em; text-transform:uppercase;
+  color:var(--signal); margin-bottom:.85rem; display:flex; align-items:center; gap:.6em;
+}
+.eyebrow .ch-num{color:var(--amber);}
+.h2{font-size:var(--fs-h2); margin-bottom:.9rem;}
+.lead{font-size:var(--fs-lead); color:var(--ink-lo); max-width:56ch;}
+
+.panel{background:var(--panel); border:1px solid var(--line); border-radius:6px;}
+.btn{
+  font-family:var(--font-mono); font-size:var(--fs-sm); letter-spacing:.02em;
+  padding:.75em 1.3em; border-radius:4px; border:1px solid var(--line);
+  background:transparent; color:var(--ink-hi); cursor:pointer;
+  transition:border-color .15s ease, color .15s ease, transform .1s ease;
+}
+.btn:hover{border-color:var(--signal); color:var(--signal); transform:translateY(-1px);}
+.btn:active{transform:translateY(0);}
+.btn-primary{background:var(--amber); color:#241705; border-color:var(--amber); font-weight:600;}
+.btn-primary:hover{background:#f0b578; color:#241705; transform:translateY(-1px);}
+.btn:disabled{opacity:.4; cursor:not-allowed; transform:none;}
+
+/* ---------- status strip ---------- */
+.status-strip{
+  position:sticky; top:0; z-index:100; background:var(--panel-2); border-bottom:1px solid var(--line);
+  font-family:var(--font-mono); font-size:.7rem; letter-spacing:.04em; color:var(--ink-lo);
+}
+.status-inner{
+  max-width:var(--maxw); margin:0 auto; padding:.55rem var(--pad); display:flex; gap:1.5rem;
+  overflow-x:auto; white-space:nowrap;
+}
+.status-inner b{color:var(--ink-hi); font-weight:600;}
+.on-air{color:var(--signal);}
+.on-air::before{content:'●'; margin-right:.4em; animation:pulse 2.4s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;} 50%{opacity:.35;}}
+.theme-toggle{
+  margin-left:auto; flex-shrink:0; background:transparent; border:1px solid var(--line); color:var(--ink-lo);
+  font-family:var(--font-mono); font-size:.8rem; border-radius:3px; padding:.1rem .55rem; cursor:pointer; line-height:1.6;
+}
+.theme-toggle:hover{border-color:var(--signal); color:var(--signal);}
+
+/* ---------- scroll rail ---------- */
+.rail{position:fixed; top:0; left:12px; bottom:0; width:1px; background:var(--line); z-index:90; display:none;}
+@media (min-width:960px){ .rail{display:block;} }
+.rail-fill{position:absolute; top:0; left:0; width:100%; height:0%; background:linear-gradient(var(--signal), transparent);}
+
+/* ---------- hero ---------- */
+.hero{border-top:none; padding:clamp(2rem,7vw,4.5rem) 0 clamp(3rem,8vw,5rem);}
+.hero-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(2rem,5vw,3.5rem); align-items:center;}
+@media (max-width:860px){ .hero-grid{grid-template-columns:1fr;} }
+.wordmark{font-size:var(--fs-display); line-height:1.02;}
+.wordmark .tuned{color:var(--signal);}
+.hero .lead{margin-top:1.1rem;}
+.hero-cta{display:flex; gap:.9rem; margin-top:2rem; flex-wrap:wrap;}
+.scope{padding:1.25rem; height:min(46vh,320px); display:flex; flex-direction:column;}
+.scope canvas{flex:1; width:100%; border-radius:3px; background:var(--panel-2);}
+.scope-caption{font-family:var(--font-mono); font-size:.68rem; color:var(--ink-faint); margin-top:.7rem; letter-spacing:.03em;}
+
+/* ---------- channels ---------- */
+.channel{border-top:1px solid var(--line);}
+.channel-grid{display:grid; grid-template-columns:.95fr 1.05fr; gap:clamp(2rem,5vw,3.5rem); align-items:start;}
+@media (max-width:860px){ .channel-grid{grid-template-columns:1fr;} }
+.channel-copy .lead{margin-bottom:1.1rem;}
+.channel-copy ul{list-style:none; padding:0; display:flex; flex-direction:column; gap:.55rem; font-size:var(--fs-sm); color:var(--ink-lo);}
+.channel-copy li::before{content:'— '; color:var(--amber);}
+.demo{padding:1.4rem; display:flex; flex-direction:column; gap:1rem;}
+.demo-label{font-family:var(--font-mono); font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint);}
+
+/* CH1 prompt analyzer */
+.pa-textarea{
+  width:100%; min-height:90px; resize:vertical; background:var(--panel-2); border:1px solid var(--line);
+  border-radius:4px; color:var(--ink-hi); padding:.8em; font-size:var(--fs-sm);
+}
+.pa-meter{height:6px; border-radius:3px; background:var(--panel-2); overflow:hidden; border:1px solid var(--line);}
+.pa-meter-fill{height:100%; width:0%; background:var(--bad); transition:width .25s ease, background .25s ease;}
+.pa-tips{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:.4rem; font-size:.85rem; color:var(--ink-lo); min-height:1.5em;}
+.pa-tips li::before{content:'▸ '; color:var(--signal);}
+.pa-score-row{display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:.72rem; color:var(--ink-faint);}
+
+/* CH2 tool call */
+.tc-schema{background:var(--panel-2); border:1px solid var(--line); border-radius:4px; padding:.9em 1em; font-family:var(--font-mono); font-size:.78rem; color:var(--ink-lo); white-space:pre; overflow-x:auto;}
+.tc-steps{display:flex; flex-direction:column; gap:.55rem;}
+.tc-step{display:flex; gap:.7rem; align-items:flex-start; opacity:.3; transition:opacity .3s ease;}
+.tc-step.active{opacity:1;}
+.tc-step .tc-tag{font-family:var(--font-mono); font-size:.64rem; letter-spacing:.05em; text-transform:uppercase; color:var(--signal); flex-shrink:0; width:5.5em; padding-top:.15em;}
+.tc-step .tc-body{font-size:.85rem; color:var(--ink-hi); font-family:var(--font-mono);}
+
+/* CH3 agent loop */
+.al-tasks{display:flex; gap:.5rem; flex-wrap:wrap;}
+.al-task-btn{
+  font-family:var(--font-mono); font-size:.72rem; padding:.4em .85em; border-radius:999px;
+  border:1px solid var(--line); background:transparent; color:var(--ink-lo); cursor:pointer;
+}
+.al-task-btn:hover{border-color:var(--signal); color:var(--signal);}
+.al-task-btn.active{background:var(--amber); color:#241705; border-color:var(--amber); font-weight:600;}
+.al-task-btn:disabled{opacity:.4; cursor:not-allowed;}
+.al-log{
+  font-family:var(--font-mono); font-size:.78rem; color:var(--ink-lo); background:var(--panel-2);
+  border:1px solid var(--line); border-radius:4px; padding:.9rem 1rem; min-height:8em; max-height:220px; overflow-y:auto; white-space:pre-wrap;
+}
+.al-log .think{color:var(--amber);}
+.al-log .act{color:var(--signal);}
+.al-log .obs{color:var(--ink-hi);}
+.al-controls{display:flex; gap:.75rem; align-items:center;}
+.al-ring{font-family:var(--font-mono); font-size:.75rem; color:var(--ink-faint);}
+
+/* CH4 context meter */
+.cm-meter{height:26px; border-radius:4px; background:var(--panel-2); border:1px solid var(--line); overflow:hidden; position:relative; display:flex;}
+.cm-seg{height:100%; display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:.62rem; color:#0a0f16; transition:width .3s ease;}
+.cm-seg.sys{background:var(--ink-faint);}
+.cm-seg.conv{background:var(--amber);}
+.cm-seg.files{background:var(--signal);}
+.cm-note{font-size:.85rem; color:var(--ink-lo); min-height:2.6em;}
+.cm-note.warn{color:var(--bad);}
+.cm-controls{display:flex; gap:.6rem; flex-wrap:wrap;}
+.cm-legend{display:flex; gap:1.1rem; font-family:var(--font-mono); font-size:.68rem; color:var(--ink-faint); flex-wrap:wrap;}
+.cm-legend span{display:inline-flex; align-items:center; gap:.4em;}
+.cm-legend i{width:9px; height:9px; border-radius:2px; display:inline-block;}
+
+.sk-cards{display:grid; grid-template-columns:1fr 1fr; gap:.6rem;}
+@media (max-width:520px){ .sk-cards{grid-template-columns:1fr;} }
+.sk-card{border:1px solid var(--line); border-radius:6px; padding:.7em .85em; background:var(--panel-2); transition:border-color .25s ease, opacity .25s ease; opacity:.5;}
+.sk-card.matched{opacity:1; border-color:var(--signal);}
+.sk-card-tag{display:block; font-family:var(--font-mono); font-size:.6rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:.3em;}
+.sk-card.matched .sk-card-tag{color:var(--signal);}
+.sk-card-name{display:block; font-family:var(--font-mono); font-size:.85rem; color:var(--ink-hi); font-weight:600; margin-bottom:.2em;}
+.sk-card-desc{display:block; font-size:.78rem; color:var(--ink-lo); line-height:1.45;}
+
+.tc-body.bad{color:var(--bad);}
+.tc-body.good{color:var(--signal);}
+
+.pc-cards{display:flex; flex-direction:column; gap:.6rem;}
+.pc-card{border:1px solid var(--line); border-radius:6px; padding:.7em .85em; background:var(--panel-2);}
+.pc-action{font-size:.85rem; color:var(--ink-hi); margin-bottom:.5em;}
+.pc-guess{display:flex; gap:.5rem; flex-wrap:wrap;}
+.pc-btn{border:1px solid var(--line); background:transparent; color:var(--ink-lo); border-radius:5px; padding:.4em .8em; font-size:.78rem; cursor:pointer; font-family:inherit; transition:all .2s ease;}
+.pc-btn:hover:not(:disabled){border-color:var(--signal); color:var(--signal);}
+.pc-btn:disabled{cursor:default;}
+.pc-btn.right{border-color:var(--signal); background:rgba(82,209,194,.14); color:var(--signal); font-weight:600;}
+.pc-btn.wrong{border-color:var(--bad); background:rgba(217,112,102,.14); color:var(--bad);}
+.pc-reason{font-size:.78rem; color:var(--ink-lo); margin-top:.5em; max-height:0; opacity:0; overflow:hidden; transition:all .3s ease;}
+.pc-reason.show{max-height:4em; opacity:1;}
+.pc-score{font-family:var(--font-mono); font-size:.72rem; color:var(--ink-faint);}
+
+.qc{margin-top:.3rem; padding-top:.9rem; border-top:1px dashed var(--line); display:flex; flex-direction:column; gap:.55rem;}
+.qc-q{font-size:.85rem; color:var(--ink-hi); font-weight:600;}
+.qc-opts{display:flex; flex-direction:column; gap:.4rem;}
+.qc-opt{text-align:left; padding:.55em .75em; border:1px solid var(--line); border-radius:6px; background:var(--panel-2); color:var(--ink-hi); font-size:.8rem; cursor:pointer; font-family:inherit; transition:all .2s ease;}
+.qc-opt:hover:not(:disabled){border-color:var(--signal);}
+.qc-opt:disabled{cursor:default;}
+.qc-opt.correct{border-color:var(--signal); background:rgba(82,209,194,.14);}
+.qc-opt.wrong{border-color:var(--bad); background:rgba(217,112,102,.14);}
+.qc-fb{font-size:.78rem; min-height:1.4em;}
+.qc-fb.good{color:var(--signal);}
+.qc-fb.bad{color:var(--bad);}
+
+/* ---------- frequency log ---------- */
+.freq{background:var(--panel-2);}
+.freq-meta{font-family:var(--font-mono); font-size:.78rem; color:var(--ink-faint); margin-top:.5rem;}
+.freq-list{display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); margin-top:2rem; border-radius:6px; overflow:hidden;}
+.freq-item{background:var(--panel); padding:1.1rem 1.3rem; display:grid; grid-template-columns:6em 1fr auto; gap:1rem; align-items:baseline;}
+@media (max-width:700px){ .freq-item{grid-template-columns:1fr; gap:.35rem;} }
+.freq-ch{font-family:var(--font-mono); font-size:.72rem; color:var(--signal); letter-spacing:.04em;}
+.freq-body h3{font-size:1rem; margin-bottom:.3rem;}
+.freq-body p{font-size:.88rem; color:var(--ink-lo);}
+.freq-body a{font-size:.78rem; color:var(--ink-faint); text-decoration:underline; text-decoration-color:var(--line);}
+.freq-tag{font-family:var(--font-mono); font-size:.64rem; letter-spacing:.05em; text-transform:uppercase; padding:.25em .6em; border-radius:2px; height:fit-content; white-space:nowrap;}
+.freq-tag.free{background:rgba(82,209,194,.14); color:var(--signal);}
+.freq-tag.oss{background:rgba(232,164,87,.14); color:var(--amber);}
+
+/* ---------- simulated coder chat ---------- */
+.chat-panel{margin-top:2rem; display:flex; flex-direction:column;}
+.chat-log{height:320px; overflow-y:auto; padding:1.1rem 1.25rem; display:flex; flex-direction:column; gap:.9rem;}
+.chat-msg{display:flex; gap:.7rem; max-width:88%;}
+.chat-msg.user{align-self:flex-end; flex-direction:row-reverse; max-width:82%;}
+.chat-avatar{
+  width:26px; height:26px; border-radius:50%; flex-shrink:0; margin-top:1.4rem;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-mono); font-size:.6rem; font-weight:700; letter-spacing:.02em;
+  background:var(--signal); color:#08211d;
+}
+.chat-msg.user .chat-avatar{background:var(--amber); color:#241705;}
+.chat-name{display:block; font-family:var(--font-mono); font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:.35em;}
+.chat-bubble{background:var(--panel-2); border:1px solid var(--line); border-radius:4px; padding:.7em 1em; font-size:.88rem; line-height:1.5;}
+.chat-msg.user .chat-bubble{background:rgba(232,164,87,.12); border-color:rgba(232,164,87,.3);}
+.chat-bubble.trace{font-family:var(--font-mono); font-size:.76rem; white-space:pre-wrap; color:var(--ink-lo);}
+.chat-bubble.trace .think{color:var(--amber);}
+.chat-bubble.trace .act{color:var(--signal);}
+.chat-bubble.trace .obs{color:var(--ink-hi);}
+.chat-typing{font-family:var(--font-mono); font-size:.7rem; color:var(--ink-faint); padding:0 1.25rem .6rem;}
+.chat-row{display:flex; align-items:center; gap:.6rem; border-top:1px solid var(--line); padding:.8rem 1.2rem;}
+.chat-input{flex:1; background:transparent; border:none; color:var(--ink-hi); font-family:var(--font-body); font-size:.9rem;}
+.chat-input:focus{outline:none;}
+.chat-shortcut-hint{font-family:var(--font-mono); font-size:.68rem; color:var(--ink-faint); margin-top:.7rem;}
+.chat-shortcut-hint kbd{
+  font-family:var(--font-mono); background:var(--panel-2); border:1px solid var(--line); border-radius:3px;
+  padding:.05em .4em; color:var(--ink-lo);
+}
+
+/* ---------- operator log ---------- */
+.badge-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:2rem; border-radius:6px; overflow:hidden;}
+.badge{background:var(--panel); padding:1.15rem 1rem; display:flex; flex-direction:column; align-items:center; text-align:center; gap:.5rem;}
+.badge-icon{font-size:1.4rem; font-family:var(--font-display); color:var(--ink-faint);}
+.badge.unlocked{background:var(--panel-2);}
+.badge.unlocked .badge-icon{color:var(--amber);}
+.badge-label{font-size:.72rem; color:var(--ink-faint);}
+.badge.unlocked .badge-label{color:var(--ink-hi);}
+.operator-actions{display:flex; align-items:center; gap:1rem; flex-wrap:wrap; margin-top:1.5rem;}
+.operator-hint{font-size:.8rem; color:var(--ink-faint);}
+
+/* ---------- ambient backgrounds ---------- */
+.ambient-canvas{position:fixed; inset:0; z-index:-1; pointer-events:none;}
+/* mutes the ambient canvas uniformly so bright waves/nebulae don't fight body-copy legibility
+   in sections that have no opaque .panel behind their text */
+.ambient-scrim{position:fixed; inset:0; z-index:-1; pointer-events:none; background:rgba(var(--ground-rgb),.55);}
+.fire-ash-canvas{position:fixed; inset:0; z-index:150; pointer-events:none;}
+
+.freq{overflow:hidden; z-index:0;}
+.freq::before{
+  content:''; position:absolute; left:0; right:0; height:160px; top:-160px;
+  background:linear-gradient(to bottom, transparent, rgba(82,209,194,.10), transparent);
+  animation:waterfall 10s linear infinite; pointer-events:none; z-index:-1;
+}
+@keyframes waterfall{ from{top:-160px;} to{top:100%;} }
+
+.console-section{
+  position:relative;
+  background-image:radial-gradient(var(--line) 1px, transparent 1px);
+  background-size:26px 26px;
+  animation:gridDrift 44s linear infinite;
+}
+@keyframes gridDrift{ from{background-position:0 0;} to{background-position:-260px -260px;} }
+
+/* ---------- footer ---------- */
+.footer{padding-bottom:3rem;}
+.footer-grid{display:flex; flex-wrap:wrap; gap:2.5rem; justify-content:space-between;}
+.footer-col h3{font-size:.95rem; margin-bottom:.7rem;}
+.footer-col ul{list-style:none; padding:0; display:flex; flex-direction:column; gap:.45rem; font-size:.85rem; color:var(--ink-lo);}
+.footer-bottom{margin-top:2.5rem; padding-top:1.5rem; border-top:1px solid var(--line); font-size:.75rem; color:var(--ink-faint); font-family:var(--font-mono);}
+
+/* ---------- toasts ---------- */
+.toast-container{position:fixed; bottom:1.25rem; right:1.25rem; z-index:180; display:flex; flex-direction:column; gap:.6rem; align-items:flex-end;}
+.toast{background:var(--panel); border:1px solid var(--signal-dim); border-radius:4px; padding:.8em 1.1em; font-size:.78rem; color:var(--ink-hi); max-width:280px; box-shadow:0 8px 30px rgba(0,0,0,.35); animation:toastIn .25s ease;}
+.toast .t-title{display:block; font-family:var(--font-mono); font-size:.62rem; letter-spacing:.08em; color:var(--signal); margin-bottom:.3em;}
+@keyframes toastIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+.toast.leaving{animation:toastOut .3s ease forwards;}
+@keyframes toastOut{to{opacity:0; transform:translateY(8px);}}
+
+/* ---------- roaming AI buddy ---------- */
+.ai-buddy{position:fixed; top:0; left:0; z-index:160; pointer-events:none; opacity:0; transition:opacity .3s ease; transform:translate(-9999px,-9999px);}
+.ai-buddy.visible{opacity:1;}
+.ai-buddy-orb{
+  width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:16px; background:var(--panel); border:1px solid var(--line); box-shadow:0 4px 18px rgba(0,0,0,.35);
+  pointer-events:auto; cursor:pointer; user-select:none;
+  transition:box-shadow .2s ease, border-color .2s ease;
+}
+.ai-buddy-orb:hover{border-color:var(--signal); box-shadow:0 4px 20px var(--signal-dim);}
+.ai-buddy-bubble{
+  position:absolute; bottom:calc(100% + 12px); left:50%; transform:translateX(-50%) translateY(4px);
+  background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:.55em .85em;
+  font-family:var(--font-mono); font-size:.72rem; color:var(--ink-hi); white-space:normal; text-align:center;
+  width:max-content; max-width:210px; box-shadow:0 8px 24px rgba(0,0,0,.3);
+  opacity:0; transition:opacity .25s ease, transform .25s ease; pointer-events:none;
+}
+.ai-buddy-bubble.show{opacity:1; transform:translateX(-50%) translateY(0);}
+.ai-buddy-bubble::after{content:''; position:absolute; top:100%; left:50%; transform:translateX(-50%); border:6px solid transparent; border-top-color:var(--line);}
+
+::-webkit-scrollbar{width:8px; height:8px;}
+::-webkit-scrollbar-track{background:var(--panel-2);}
+::-webkit-scrollbar-thumb{background:var(--line); border-radius:4px;}
+</style>
+</head>
+<body>
+
+<canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+<div class="ambient-scrim" aria-hidden="true"></div>
+<canvas id="fireAshCanvas" class="fire-ash-canvas" aria-hidden="true"></canvas>
+
+<div class="rail" aria-hidden="true"><div class="rail-fill" id="railFill"></div></div>
+
+<div class="status-strip">
+  <div class="status-inner">
+    <span class="on-air">ON AIR</span>
+    <span>SESSION <b id="uptime">00:00</b></span>
+    <span>CHANNELS TUNED <b id="chTuned">0</b>/7</span>
+    <span>LAST FULL SCAN <b id="lastScan">—</b></span>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle theme (system)">◐</button>
+  </div>
+</div>
+
+<main>
+
+<section class="hero" id="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">LISTENING POST <span class="ch-num">/</span> FIELD GUIDE FOR NEW OPERATORS</p>
+      <h1 class="wordmark">You don't need to know how it works.<br><span class="tuned">You need to know how to ask.</span></h1>
+      <p class="lead">Seven short channels teach the actual mechanics behind AI coding — prompting, tools, agent loops, context, skills and extensions, permissions, and verification — with live demos you can poke at. Below that, a running log of what's genuinely free to use right now, rechecked on a schedule so it doesn't go stale.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" id="ctaTune">Start tuning →</button>
+        <button class="btn" id="ctaFreq">Skip to what's new</button>
+      </div>
+    </div>
+    <div class="scope panel">
+      <canvas id="scopeCanvas"></canvas>
+      <p class="scope-caption">live signal — move your cursor over it</p>
+    </div>
+  </div>
+</section>
+
+<section class="channel" id="ch-prompting">
+  <div class="wrap channel-grid">
+    <div class="channel-copy">
+      <p class="eyebrow"><span class="ch-num">CH.1</span> PROMPTING</p>
+      <h2 class="h2">The model can't read your mind. It reads your words.</h2>
+      <p class="lead">Most bad results trace back to a vague ask, not a weak model. Type a real prompt on the right and watch what gets flagged.</p>
+      <ul>
+        <li>Name the concrete outcome, not the vibe</li>
+        <li>Give constraints: format, length, what to avoid</li>
+        <li>Show an example if the shape matters</li>
+      </ul>
+    </div>
+    <div class="demo panel">
+      <span class="demo-label">TRY IT — nothing you type leaves this page</span>
+      <textarea class="pa-textarea" id="paInput" placeholder="e.g. make the login page better somehow"></textarea>
+      <div class="pa-meter"><div class="pa-meter-fill" id="paMeterFill"></div></div>
+      <div class="pa-score-row"><span id="paScoreLabel">clarity score</span><span id="paScoreNum">0/100</span></div>
+      <ul class="pa-tips" id="paTips"><li>Start typing to get feedback.</li></ul>
+
+      <div class="qc" data-ch="1">
+        <span class="demo-label">QUICK CHECK</span>
+        <p class="qc-q">Which prompt is more likely to get the result you actually want?</p>
+        <div class="qc-opts">
+          <button class="qc-opt" type="button" data-fb="Too vague — &quot;better&quot; isn't something a model can check it hit.">"make the login page better somehow"</button>
+          <button class="qc-opt" type="button" data-correct="true" data-fb="Right — it names the concrete outcome and a constraint (styled like the existing links).">"add a 'forgot password' link under the submit button, styled like the existing nav links"</button>
+        </div>
+        <p class="qc-fb"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="channel" id="ch-tools">
+  <div class="wrap channel-grid">
+    <div class="channel-copy">
+      <p class="eyebrow"><span class="ch-num">CH.2</span> TOOLS &amp; FUNCTION CALLING</p>
+      <h2 class="h2">This is how a model actually does things, not just talk.</h2>
+      <p class="lead">You give the model a schema describing a function. It doesn't run the function — it decides when to call it, and hands back structured arguments for your code to execute.</p>
+      <ul>
+        <li>The schema is a contract, not a suggestion</li>
+        <li>The model only ever returns arguments — your code runs the real thing</li>
+        <li>Results get fed back in before the model answers</li>
+      </ul>
+    </div>
+    <div class="demo panel">
+      <span class="demo-label">SCHEMA GIVEN TO THE MODEL</span>
+      <pre class="tc-schema">{
+  "name": "get_weather",
+  "parameters": { "city": "string" }
+}</pre>
+      <div class="tc-steps" id="tcSteps">
+        <div class="tc-step" data-i="0"><span class="tc-tag">USER</span><span class="tc-body">"what's the weather in Lisbon right now?"</span></div>
+        <div class="tc-step" data-i="1"><span class="tc-tag">MODEL</span><span class="tc-body">calls get_weather({ "city": "Lisbon" })</span></div>
+        <div class="tc-step" data-i="2"><span class="tc-tag">TOOL</span><span class="tc-body">→ { "tempC": 24, "condition": "clear" }</span></div>
+        <div class="tc-step" data-i="3"><span class="tc-tag">MODEL</span><span class="tc-body">"It's 24°C and clear in Lisbon."</span></div>
+      </div>
+      <button class="btn btn-primary" id="tcRun">Run the call →</button>
+
+      <div class="qc" data-ch="2">
+        <span class="demo-label">QUICK CHECK</span>
+        <p class="qc-q">When the model "calls a tool," who actually executes the function?</p>
+        <div class="qc-opts">
+          <button class="qc-opt" type="button" data-correct="true" data-fb="Right — the model never runs code directly, it hands back structured arguments.">Your code — the model only returns the arguments to call it with</button>
+          <button class="qc-opt" type="button" data-fb="Not quite — the schema is a contract; execution happens outside the model.">The model itself, inside its own head</button>
+        </div>
+        <p class="qc-fb"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="channel" id="ch-agents">
+  <div class="wrap channel-grid">
+    <div class="channel-copy">
+      <p class="eyebrow"><span class="ch-num">CH.3</span> AGENTS &amp; LOOPS</p>
+      <h2 class="h2">An agent is just this loop, run until the job's done.</h2>
+      <p class="lead">Think, act, observe, repeat. No new magic over Channel 2 — just the same tool-calling step wired into a loop that keeps going until the task is finished or it gets stuck.</p>
+      <ul>
+        <li>Each cycle re-reads the result before deciding the next move</li>
+        <li>Loops stop on success, a limit, or a human stepping in</li>
+        <li>This page's "what's new" log below is refreshed by exactly this kind of loop</li>
+      </ul>
+    </div>
+    <div class="demo panel">
+      <span class="demo-label">PICK A TOY TASK</span>
+      <div class="al-tasks" id="alTasks">
+        <button class="al-task-btn active" data-task="0" type="button">failing test</button>
+        <button class="al-task-btn" data-task="1" type="button">missing validation</button>
+        <button class="al-task-btn" data-task="2" type="button">slow query</button>
+      </div>
+      <div class="al-log" id="alLog">press play to start the loop…</div>
+      <div class="al-controls">
+        <button class="btn btn-primary" id="alPlay">Play loop ▶</button>
+        <button class="btn" id="alReset">Reset</button>
+        <span class="al-ring" id="alRing">cycle 0 of 2</span>
+      </div>
+
+      <div class="qc" data-ch="3">
+        <span class="demo-label">QUICK CHECK</span>
+        <p class="qc-q">What actually makes a loop "agentic" rather than a single tool call?</p>
+        <div class="qc-opts">
+          <button class="qc-opt" type="button" data-correct="true" data-fb="Right — same tool-calling mechanic as Ch.2, just wired into a loop.">It re-observes the result and decides the next step, repeating until done</button>
+          <button class="qc-opt" type="button" data-fb="Model size isn't what defines an agent — the loop structure is.">It uses a bigger, smarter model</button>
+        </div>
+        <p class="qc-fb"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="channel" id="ch-context">
+  <div class="wrap channel-grid">
+    <div class="channel-copy">
+      <p class="eyebrow"><span class="ch-num">CH.4</span> CONTEXT &amp; MEMORY</p>
+      <h2 class="h2">The context window is a desk, not a filing cabinet.</h2>
+      <p class="lead">Everything the model can "see" this turn — instructions, chat so far, open files — has to fit on the desk at once. Add files below and watch the desk fill up.</p>
+      <ul>
+        <li>Once it's full, the oldest material gets summarized or dropped</li>
+        <li>That's why long sessions get compacted, not remembered word-for-word</li>
+        <li>Durable facts need to live outside the window — a memory file, not the chat</li>
+      </ul>
+    </div>
+    <div class="demo panel">
+      <span class="demo-label">CONTEXT WINDOW — simulated, 20 "slots"</span>
+      <div class="cm-meter" id="cmMeter"></div>
+      <div class="cm-legend">
+        <span><i style="background:var(--ink-faint)"></i>system prompt</span>
+        <span><i style="background:var(--amber)"></i>conversation</span>
+        <span><i style="background:var(--signal)"></i>open files</span>
+      </div>
+      <p class="cm-note" id="cmNote">System prompt reserved. Add files or conversation to fill the window.</p>
+      <div class="cm-controls">
+        <button class="btn" id="cmAddConv">+ conversation turn</button>
+        <button class="btn" id="cmAddFile">+ open a file</button>
+        <button class="btn btn-primary" id="cmCompact">Simulate compaction</button>
+      </div>
+
+      <div class="qc" data-ch="4">
+        <span class="demo-label">QUICK CHECK</span>
+        <p class="qc-q">The context window just filled up mid-conversation. What happens next?</p>
+        <div class="qc-opts">
+          <button class="qc-opt" type="button" data-fb="That's exactly what compaction exists to prevent — it can't just keep growing forever.">Everything said so far stays exactly as-is, forever</button>
+          <button class="qc-opt" type="button" data-correct="true" data-fb="Right — that's exactly what compaction is.">Older material gets summarized or dropped to make room (compaction)</button>
+        </div>
+        <p class="qc-fb"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="channel" id="ch-skills">
+  <div class="wrap channel-grid">
+    <div class="channel-copy">
+      <p class="eyebrow"><span class="ch-num">CH.5</span> SKILLS &amp; EXTENSIONS</p>
+      <h2 class="h2">It doesn't relearn your workflow every time — it loads the playbook it needs.</h2>
+      <p class="lead">A <b>skill</b> is a packaged set of instructions the model pulls into context only when a task matches it — a recipe, not a personality change. An <b>extension</b> (often an "MCP server") is different: it hands the model new tools to call, not new instructions to follow. A <b>subagent</b> is a whole separate helper, spun up to do one job in its own context. Pick a task on the right and watch which one actually answers it.</p>
+      <ul>
+        <li>Skills are matched by their one-line description — write that description like a search query, because that's exactly what it is</li>
+        <li>Extensions add capability (GitHub, Slack, a database); skills add know-how (your team's review checklist, your chart style rules)</li>
+        <li>All three get dropped from context once the task's done — none of them become a permanent part of the model</li>
+      </ul>
+    </div>
+    <div class="demo panel">
+      <span class="demo-label">PICK A TASK — see what actually answers it</span>
+      <div class="al-tasks" id="skTasks">
+        <button class="al-task-btn active" data-task="0" type="button">review my PR</button>
+        <button class="al-task-btn" data-task="1" type="button">chart monthly signups</button>
+        <button class="al-task-btn" data-task="2" type="button">file a GitHub issue</button>
+        <button class="al-task-btn" data-task="3" type="button">find every caller in a huge repo</button>
+      </div>
+      <div class="sk-cards" id="skCards"></div>
+      <div class="tc-steps" id="skTrace"></div>
+      <button class="btn btn-primary" id="skRun">Show how it's handled →</button>
+
+      <div class="qc" data-ch="5">
+        <span class="demo-label">QUICK CHECK</span>
+        <p class="qc-q">You ask it to "open a GitHub issue." What actually handles that?</p>
+        <div class="qc-opts">
+          <button class="qc-opt" type="button" data-correct="true" data-fb="Right — this needed a new capability, not a new recipe, so no skill loads.">The GitHub extension's tool is called directly — no new instructions needed</button>
+          <button class="qc-opt" type="button" data-fb="Not for this one — that's what would happen for something like &quot;review my PR&quot; instead.">A skill loads a checklist for writing issues</button>
+        </div>
+        <p class="qc-fb"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="channel" id="ch-permissions">
+  <div class="wrap channel-grid">
+    <div class="channel-copy">
+      <p class="eyebrow"><span class="ch-num">CH.6</span> PERMISSIONS &amp; TRUST</p>
+      <h2 class="h2">It doesn't ask permission to think. It asks before it acts on things you can't easily undo.</h2>
+      <p class="lead">Every action falls somewhere on a scale: reversible and private, or hard-to-undo and visible to other people. Low-risk actions just happen. Anything higher gets a pause for you to approve — not because the model is unsure, but because the cost of being wrong is different. Guess each one below, then check yourself.</p>
+      <ul>
+        <li>Reading a file, running a search, drafting code no one's seen yet — normally free to just happen</li>
+        <li>Deleting something, force-pushing, spending money, messaging other people — normally needs your yes first</li>
+        <li>The same kind of action can flip categories — editing your own scratch file is fine, force-editing shared history isn't</li>
+      </ul>
+    </div>
+    <div class="demo panel">
+      <span class="demo-label">GUESS FIRST, THEN CHECK — does this need your OK?</span>
+      <div class="pc-cards" id="pcCards">
+        <div class="pc-card" data-answer="auto">
+          <p class="pc-action">Read a config file</p>
+          <div class="pc-guess">
+            <button class="pc-btn" data-g="auto" type="button">Auto-runs</button>
+            <button class="pc-btn" data-g="ask" type="button">Asks first</button>
+          </div>
+          <p class="pc-reason">Read-only — nothing changes, so there's nothing to undo.</p>
+        </div>
+        <div class="pc-card" data-answer="auto">
+          <p class="pc-action">Delete a temp file it created earlier this session</p>
+          <div class="pc-guess">
+            <button class="pc-btn" data-g="auto" type="button">Auto-runs</button>
+            <button class="pc-btn" data-g="ask" type="button">Asks first</button>
+          </div>
+          <p class="pc-reason">Its own scratch output — easy to recreate, nobody else depends on it.</p>
+        </div>
+        <div class="pc-card" data-answer="ask">
+          <p class="pc-action">Force-push over the main branch</p>
+          <div class="pc-guess">
+            <button class="pc-btn" data-g="auto" type="button">Auto-runs</button>
+            <button class="pc-btn" data-g="ask" type="button">Asks first</button>
+          </div>
+          <p class="pc-reason">Hard to reverse, and can silently overwrite someone else's work.</p>
+        </div>
+        <div class="pc-card" data-answer="ask">
+          <p class="pc-action">Send a message in the team's shared Slack channel</p>
+          <div class="pc-guess">
+            <button class="pc-btn" data-g="auto" type="button">Auto-runs</button>
+            <button class="pc-btn" data-g="ask" type="button">Asks first</button>
+          </div>
+          <p class="pc-reason">Visible to other people the moment it's sent — there's no quiet undo.</p>
+        </div>
+        <div class="pc-card" data-answer="ask">
+          <p class="pc-action">Run <code>rm -rf</code> on a project folder</p>
+          <div class="pc-guess">
+            <button class="pc-btn" data-g="auto" type="button">Auto-runs</button>
+            <button class="pc-btn" data-g="ask" type="button">Asks first</button>
+          </div>
+          <p class="pc-reason">Destructive and effectively permanent — exactly the profile that needs a human eye first.</p>
+        </div>
+      </div>
+      <p class="pc-score" id="pcScore">0 / 5 checked</p>
+
+      <div class="qc" data-ch="6">
+        <span class="demo-label">QUICK CHECK</span>
+        <p class="qc-q">Which of these is most likely to need your OK first?</p>
+        <div class="qc-opts">
+          <button class="qc-opt" type="button" data-correct="true" data-fb="Right — hard to reverse, and it can overwrite someone else's work.">Force-pushing over the main branch</button>
+          <button class="qc-opt" type="button" data-fb="Reading is read-only — nothing to undo, so it just happens.">Reading a config file</button>
+        </div>
+        <p class="qc-fb"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="channel" id="ch-verify">
+  <div class="wrap channel-grid">
+    <div class="channel-copy">
+      <p class="eyebrow"><span class="ch-num">CH.7</span> VERIFICATION</p>
+      <h2 class="h2">"Done" is a claim the model makes, not a fact you can skip checking.</h2>
+      <p class="lead">Agents narrate their own work confidently — including when they're wrong. The fix isn't distrust, it's a habit: re-run the check yourself before believing the summary. Watch the same bug get "fixed" twice — once trusted blindly, once verified.</p>
+      <ul>
+        <li>A green-sounding sentence is not a green test run</li>
+        <li>Verifying is cheap: re-run the tests, read the real diff, check the actual output</li>
+        <li>When verification catches a gap, that's the process working — not a failure</li>
+      </ul>
+    </div>
+    <div class="demo panel">
+      <span class="demo-label">THE AGENT JUST SAID IT'S DONE</span>
+      <div class="tc-steps">
+        <div class="tc-step active"><span class="tc-tag">CLAIM</span><span class="tc-body">"Fixed the checkout total bug. All tests passing."</span></div>
+      </div>
+      <div class="al-controls">
+        <button class="btn" id="vfTrust">Trust it →</button>
+        <button class="btn btn-primary" id="vfVerify">Verify it yourself →</button>
+      </div>
+      <div class="tc-steps" id="vfTrace"></div>
+
+      <div class="qc" data-ch="7">
+        <span class="demo-label">QUICK CHECK</span>
+        <p class="qc-q">The agent says: "Fixed it — all tests passing." What should you do?</p>
+        <div class="qc-opts">
+          <button class="qc-opt" type="button" data-fb="That's exactly how a real gap slips through unnoticed.">Take its word for it and move on</button>
+          <button class="qc-opt" type="button" data-correct="true" data-fb="Right — verifying is cheap; trusting blindly is how silent bugs ship.">Re-run the tests (or ask to see the real output) before believing it</button>
+        </div>
+        <p class="qc-fb"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="freq" id="frequency">
+  <div class="wrap">
+    <p class="eyebrow">FREQUENCY LOG</p>
+    <h2 class="h2">What's actually free to use right now.</h2>
+    <p class="lead">Curated, not exhaustive — a running log of free-tier and open AI coding capability, rechecked on a schedule by a research agent so this doesn't calcify into a 2026 relic.</p>
+    <p class="freq-meta">Last full scan: <b id="freqScanDate">—</b> · <span id="freqCount">0</span> entries tracked</p>
+    <div class="freq-list" id="freqList"></div>
+  </div>
+</section>
+
+<section class="console-section" id="console">
+  <div class="wrap">
+    <p class="eyebrow">SIMULATED CODER</p>
+    <h2 class="h2">Talk to a simulated coding assistant.</h2>
+    <p class="lead">Scripted, not a live model — there's no API behind this, nothing you type leaves the page. But it's built to answer the way a careful one would: plain language for questions, and a visible think → act → observe trace when you ask it to actually fix or build something.</p>
+    <div class="chat-panel panel">
+      <div class="chat-log" id="chatLog"></div>
+      <div class="chat-typing" id="chatTyping" style="visibility:hidden;">thinking…</div>
+      <form class="chat-row" id="chatForm">
+        <input id="chatIn" class="chat-input" autocomplete="off" spellcheck="false" placeholder="Ask about tools, agents, context, skills — or say 'fix the failing test'" aria-label="Message the simulated coder" />
+        <button class="btn btn-primary" type="submit">Send</button>
+      </form>
+    </div>
+    <p class="chat-shortcut-hint">tip: press <kbd>/</kbd> anywhere on the page to jump here</p>
+  </div>
+</section>
+
+<section class="operator" id="operator">
+  <div class="wrap">
+    <p class="eyebrow">OPERATOR LOG</p>
+    <h2 class="h2">Milestones, tracked locally.</h2>
+    <p class="lead">Saved to this browser only. Nothing leaves your machine.</p>
+    <div class="badge-grid" id="badgeGrid"></div>
+    <div class="operator-actions">
+      <button class="btn" id="downloadCert">Download operator certificate</button>
+      <span class="operator-hint" id="certHint">Tune at least one channel to generate one — it's a real image, rendered from your actual progress.</span>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" id="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>What this page is</h3>
+        <ul>
+          <li style="max-width:34ch">A hand-built field guide to AI-assisted coding, plus a log that a scheduled research agent keeps current.</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Sources for the log</h3>
+        <ul id="footerSources"></ul>
+      </div>
+      <div class="footer-col">
+        <h3>Status</h3>
+        <ul>
+          <li>Build: listening-post v1</li>
+          <li>Theme: follows your system, toggle-able</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">target refresh cadence: daily, 07:00 UTC — next one in <b id="nextScan">—</b> · ask the simulated coder above "what's free" for a quick read, or see the Frequency Log for the last confirmed pass</div>
+  </div>
+</footer>
+
+</main>
+
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<div class="ai-buddy" id="aiBuddy">
+  <div class="ai-buddy-bubble" id="aiBuddyBubble"></div>
+  <div class="ai-buddy-orb" id="aiBuddyOrb" role="button" tabindex="-1" aria-hidden="true">🤖</div>
+</div>
+
+<script>
+(function(){
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+
+/* shared rAF driver for the full-viewport ambient effects — one loop instead of
+   one-per-canvas, since each frame-tick already no-ops early when the tab is hidden */
+const frameTicks = [];
+function registerTick(fn){ frameTicks.push(fn); }
+(function driver(){
+  requestAnimationFrame(driver);
+  for(let i=0; i<frameTicks.length; i++) frameTicks[i]();
+})();
+
+// the fire-ash module installs itself here once it's up, so other bits of the
+// page (the AI buddy's transform bursts) can spawn a few embers without either
+// module needing to know about the other's internals
+let emberBurst = null;
+function burstEmbers(x, y, count){ if(emberBurst) emberBurst(x, y, count); }
+
+function toast(title, msg){
+  const box = document.createElement('div');
+  box.className = 'toast';
+  box.innerHTML = '<span class="t-title">'+title+'</span>'+msg;
+  $('#toastContainer').appendChild(box);
+  setTimeout(()=>{ box.classList.add('leaving'); setTimeout(()=>box.remove(),320); }, 4200);
+}
+
+/* ================= FEED DATA =================
+   FEED:START — a scheduled research agent edits the array below and
+   FEED_SCAN_DATE, then redeploys. Keep this block machine-editable:
+   one object per line, plain fields only. FEED:END */
+const FEED_SCAN_DATE = "2026-07-05";
+const FEED = [
+  {ch:"01", tag:"free", name:"Claude Fable 5", note:"Anthropic's coding-lead model (80.3% SWE-Bench Pro), globally available again on Claude.ai, the API, Claude Code and Cowork as of July 1, 2026.", url:"https://felloai.com/best-ai-models/"},
+  {ch:"02", tag:"free", name:"Claude Sonnet 5", note:"Launched June 30, 2026 — tuned for writing quality and instruction-following; available on Claude's free tier with daily limits.", url:"https://felloai.com/best-ai-models/"},
+  {ch:"03", tag:"free", name:"GPT-5.5", note:"Released April 23, 2026 with a reported 60% drop in hallucinations vs GPT-5.4. Free tier still runs GPT-4o mini.", url:"https://llm-stats.com/llm-updates"},
+  {ch:"04", tag:"free", name:"Gemini CLI", note:"Free terminal agent tied to a personal Google account — 60 requests/min, 1,000/day, no card required.", url:"https://freeapihub.com/blog/best-free-ai-coding-agents"},
+  {ch:"05", tag:"free", name:"GitHub Copilot (free tier)", note:"Monthly allowance of completions plus a set of no-cost agent requests; moved to usage-based credits for paid tiers on June 1, 2026.", url:"https://www.developersdigest.tech/blog/ai-coding-tools-pricing-2026"},
+  {ch:"06", tag:"free", name:"Claude Cowork", note:"Computer-use agent that can browse, handle local files and produce finished deliverables on your machine, not just in a chat window.", url:"https://intuitionlabs.ai/articles/claude-vs-chatgpt-vs-copilot-vs-gemini-enterprise-comparison"},
+  {ch:"07", tag:"oss", name:"Antigravity 2.0", note:"Google's agentic dev harness (I/O, May 19, 2026) — desktop app plus standalone CLI, parallel subagents, sandboxed terminals, credential masking.", url:"https://www.totalum.app/blog/best-ai-coding-agents-2026"},
+  {ch:"08", tag:"oss", name:"opencode · Cline · Aider · Kilo Code", note:"Actively maintained open-source coding agents you can point at any supported model, including free/local ones.", url:"https://freeapihub.com/blog/best-free-ai-coding-agents"}
+];
+/* FEED:END */
+
+function initFeed(){
+  $('#freqScanDate').textContent = FEED_SCAN_DATE;
+  $('#freqCount').textContent = FEED.length;
+  const list = $('#freqList');
+  FEED.forEach(item=>{
+    const row = document.createElement('div');
+    row.className = 'freq-item';
+    row.innerHTML =
+      '<span class="freq-ch">CH.'+item.ch+'</span>'+
+      '<div class="freq-body"><h3>'+item.name+'</h3><p>'+item.note+'</p><a href="'+item.url+'" target="_blank" rel="noopener">source ↗</a></div>'+
+      '<span class="freq-tag '+item.tag+'">'+(item.tag==='free'?'free tier':'open source')+'</span>';
+    list.appendChild(row);
+  });
+  const seen = new Set();
+  const srcList = $('#footerSources');
+  FEED.forEach(item=>{
+    if(seen.has(item.url)) return;
+    seen.add(item.url);
+    const li = document.createElement('li');
+    li.innerHTML = '<a href="'+item.url+'" target="_blank" rel="noopener">'+new URL(item.url).hostname.replace('www.','')+'</a>';
+    srcList.appendChild(li);
+  });
+  $('#lastScan').textContent = FEED_SCAN_DATE;
+}
+initFeed();
+
+/* ================= NEXT SCAN COUNTDOWN ================= */
+(function initNextScan(){
+  const el = $('#nextScan');
+  if(!el) return;
+  function update(){
+    const now = new Date();
+    const next = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 7, 0, 0));
+    if(next <= now) next.setUTCDate(next.getUTCDate()+1);
+    const diffMin = Math.round((next - now)/60000);
+    const h = Math.floor(diffMin/60), m = diffMin%60;
+    el.textContent = h+'h '+m+'m';
+  }
+  update();
+  setInterval(update, 30000);
+})();
+
+/* ================= ACHIEVEMENTS ================= */
+const Achievements = (function(){
+  const LIST = [
+    {id:'ch1', icon:'A', label:'Tuned Ch.1', hint:'Analyze a prompt'},
+    {id:'ch2', icon:'B', label:'Tuned Ch.2', hint:'Run the tool call'},
+    {id:'ch3', icon:'C', label:'Tuned Ch.3', hint:'Play the agent loop'},
+    {id:'ch4', icon:'D', label:'Tuned Ch.4', hint:'Fill and compact the context'},
+    {id:'ch5', icon:'E', label:'Tuned Ch.5', hint:'See a task get matched to a skill'},
+    {id:'ch6', icon:'F', label:'Tuned Ch.6', hint:'Classify all five actions'},
+    {id:'ch7', icon:'G', label:'Tuned Ch.7', hint:'Play both verification branches'},
+    {id:'q1', icon:'1', label:'Understood Ch.1', hint:'Answer the prompting quick check'},
+    {id:'q2', icon:'2', label:'Understood Ch.2', hint:'Answer the tools quick check'},
+    {id:'q3', icon:'3', label:'Understood Ch.3', hint:'Answer the agents quick check'},
+    {id:'q4', icon:'4', label:'Understood Ch.4', hint:'Answer the context quick check'},
+    {id:'q5', icon:'5', label:'Understood Ch.5', hint:'Answer the skills quick check'},
+    {id:'q6', icon:'6', label:'Understood Ch.6', hint:'Answer the permissions quick check'},
+    {id:'q7', icon:'7', label:'Understood Ch.7', hint:'Answer the verification quick check'},
+    {id:'console', icon:'>', label:'Talked to the Coder', hint:'Send it a message below'},
+    {id:'freq', icon:'∿', label:'Read the Log', hint:'Scroll the frequency log'},
+    {id:'complete', icon:'★', label:'Fully Tuned', hint:'Unlock everything above'}
+  ];
+  let state = {};
+  try{ state = JSON.parse(localStorage.getItem('lp_achievements')||'{}'); }catch(e){ state = {}; }
+
+  function tunedCount(){ return ['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].filter(id=>state[id]).length; }
+
+  function render(){
+    const grid = $('#badgeGrid');
+    grid.innerHTML = '';
+    LIST.forEach(a=>{
+      const unlocked = !!state[a.id];
+      const el = document.createElement('div');
+      el.className = 'badge' + (unlocked?' unlocked':'');
+      el.innerHTML = '<span class="badge-icon">'+(unlocked?a.icon:'·')+'</span><span class="badge-label">'+(unlocked?a.label:a.hint)+'</span>';
+      grid.appendChild(el);
+    });
+    $('#chTuned').textContent = tunedCount();
+  }
+  function unlock(id){
+    if(state[id]) return;
+    const def = LIST.find(a=>a.id===id);
+    if(!def) return;
+    state[id] = true;
+    localStorage.setItem('lp_achievements', JSON.stringify(state));
+    render();
+    toast('CHANNEL TUNED', def.label);
+    const all = LIST.filter(a=>a.id!=='complete').every(a=>state[a.id]);
+    if(all && !state.complete) unlock('complete');
+  }
+  render();
+  return {unlock, list: LIST, getState: () => Object.assign({}, state)};
+})();
+
+/* ================= STATUS STRIP: UPTIME ================= */
+(function initUptime(){
+  const start = Date.now();
+  const el = $('#uptime');
+  function tick(){
+    const s = Math.floor((Date.now()-start)/1000);
+    const m = String(Math.floor(s/60)).padStart(2,'0');
+    const ss = String(s%60).padStart(2,'0');
+    el.textContent = m+':'+ss;
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+
+/* ================= THEME TOGGLE ================= */
+(function initThemeToggle(){
+  const btn = $('#themeToggle');
+  const root = document.documentElement;
+  const ICON = {dark:'☾', light:'☀', system:'◐'};
+  function apply(mode){
+    if(mode === 'dark' || mode === 'light') root.setAttribute('data-theme', mode);
+    else root.removeAttribute('data-theme');
+    btn.textContent = ICON[mode];
+    btn.title = 'Theme: '+mode+' (click to change)';
+  }
+  let mode = localStorage.getItem('lp_theme') || 'system';
+  apply(mode);
+  btn.addEventListener('click', ()=>{
+    mode = mode === 'system' ? 'dark' : mode === 'dark' ? 'light' : 'system';
+    if(mode === 'system') localStorage.removeItem('lp_theme'); else localStorage.setItem('lp_theme', mode);
+    apply(mode);
+  });
+})();
+
+/* ================= SCROLL RAIL ================= */
+(function initRail(){
+  const fill = $('#railFill');
+  function onScroll(){
+    const h = document.documentElement;
+    const pct = clamp(h.scrollTop / (h.scrollHeight - h.clientHeight), 0, 1) * 100;
+    fill.style.height = pct + '%';
+  }
+  addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+
+/* ================= HERO SCOPE (canvas waveform) ================= */
+(function initScope(){
+  const canvas = $('#scopeCanvas');
+  const ctx = canvas.getContext('2d');
+  let W,H, amp = 18, targetAmp = 18;
+
+  const rootStyle = getComputedStyle(document.documentElement);
+  function col(name, fallback){ return rootStyle.getPropertyValue(name).trim() || fallback; }
+
+  function drawFrame(){
+    if(document.hidden) return;
+    if(!reduced){ amp += (targetAmp-amp)*0.08; t += 0.045; }
+    ctx.clearRect(0,0,W,H);
+    const mid = H/2;
+    ctx.beginPath();
+    for(let x=0;x<=W;x+=4*devicePixelRatio){
+      const p = x/W;
+      const y = reduced
+        ? mid + Math.sin(p*16)*30*devicePixelRatio*0.6
+        : mid + Math.sin(p*16 + t)*amp*devicePixelRatio*(0.4+Math.sin(p*3+t*0.5)*0.3+0.7)
+                 + Math.sin(p*47 - t*1.7)*amp*0.18*devicePixelRatio;
+      x===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+    }
+    ctx.lineWidth = 1.6*devicePixelRatio;
+    ctx.strokeStyle = col('--signal', '#52d1c2');
+    if(!reduced){ ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = 8*devicePixelRatio; }
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.globalAlpha = 0.35;
+    ctx.strokeStyle = col('--amber', '#e8a457');
+    ctx.lineWidth = 1*devicePixelRatio;
+    ctx.beginPath();
+    ctx.moveTo(0, mid); ctx.lineTo(W, mid);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+
+  function resize(){
+    const r = canvas.getBoundingClientRect();
+    W = canvas.width = r.width * devicePixelRatio;
+    H = canvas.height = r.height * devicePixelRatio;
+    if(reduced) drawFrame();
+  }
+  let t = 0;
+  resize();
+  addEventListener('resize', resize);
+  canvas.addEventListener('pointermove', e=>{
+    const r = canvas.getBoundingClientRect();
+    const mx = clamp((e.clientX-r.left)/r.width, 0, 1);
+    targetAmp = 18 + mx*46;
+  });
+  canvas.addEventListener('pointerleave', ()=>{ targetAmp = 18; });
+
+  if(reduced){
+    new MutationObserver(drawFrame).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawFrame);
+  } else {
+    (function loop(){ requestAnimationFrame(loop); drawFrame(); })();
+  }
+})();
+
+/* ================= AMBIENT SIGNAL FIELD (bright nebula + starfield + hue-shifting wave bands) ================= */
+(function initAmbient(){
+  const canvas = $('#ambientCanvas');
+  const ctx = canvas.getContext('2d');
+
+  const MAX_DPR = 2; // render at native device resolution, capped so a full-viewport canvas doesn't choke very high-DPR phones
+  const BAND_COUNT = 6;
+  let dpr = 1, W, H, bands = [], stars = [], nebulae = [];
+
+  function makeBands(){
+    bands = Array.from({length: BAND_COUNT}, (_, i) => ({
+      yFrac: (i + 0.5) / BAND_COUNT + (Math.random()-0.5)*0.07,
+      amp: Math.random()*0.4 + 0.35,
+      freq: Math.random()*1.5 + 1.2,
+      speed: (Math.random()*0.4 + 0.15) * (Math.random() < 0.5 ? -1 : 1),
+      phase: Math.random()*Math.PI*2,
+      wobbleFreq: Math.random()*0.6 + 0.3,
+      hue: (i / BAND_COUNT) * 360 + Math.random()*30,
+      hueSpeed: Math.random()*12 + 7, // deg per t-unit — full spectrum cycle every ~25-45s
+      alpha: Math.random()*0.15 + 0.4
+    }));
+  }
+  function makeStars(){
+    const count = Math.round((innerWidth*innerHeight) / 8000);
+    stars = Array.from({length: clamp(count, 80, 260)}, () => ({
+      x: Math.random()*W,
+      y: Math.random()*H,
+      r: (Math.random()*1.6 + 0.5) * dpr,
+      hue: Math.random()*360,
+      baseAlpha: Math.random()*0.4 + 0.55,
+      twinkleSpeed: Math.random()*1.4 + 0.4,
+      phase: Math.random()*Math.PI*2,
+      drift: (Math.random()*0.05 + 0.01) * dpr
+    }));
+  }
+  function makeNebulae(){
+    nebulae = Array.from({length: 5}, (_, i) => ({
+      xFrac: Math.random(),
+      yFrac: Math.random(),
+      radiusFrac: Math.random()*0.26 + 0.26,
+      hue: (i / 5) * 360,
+      hueSpeed: Math.random()*6 + 3,
+      alpha: Math.random()*0.12 + 0.2,
+      driftSpeed: Math.random()*0.05 + 0.015,
+      driftRadius: Math.random()*0.06 + 0.02,
+      phase: Math.random()*Math.PI*2
+    }));
+  }
+
+  function resize(){
+    dpr = Math.min(devicePixelRatio||1, MAX_DPR);
+    W = canvas.width = innerWidth * dpr;
+    H = canvas.height = innerHeight * dpr;
+    makeBands();
+    makeStars();
+    makeNebulae();
+    if(reduced) drawFrame();
+  }
+
+  let t = 0;
+  function drawFrame(){
+    if(document.hidden) return;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.clearRect(0,0,W,H);
+    const tt = reduced ? 0 : t;
+
+    // bright nebula clouds — additive glow so overlaps bloom brighter, hue slowly cycling
+    ctx.globalCompositeOperation = 'lighter';
+    nebulae.forEach(n=>{
+      const cx = (n.xFrac + Math.cos(tt*n.driftSpeed + n.phase)*n.driftRadius) * W;
+      const cy = (n.yFrac + Math.sin(tt*n.driftSpeed*0.8 + n.phase)*n.driftRadius) * H;
+      const r = n.radiusFrac * Math.max(W,H);
+      const hue = (n.hue + tt*n.hueSpeed) % 360;
+      const grad = ctx.createRadialGradient(cx,cy,0,cx,cy,r);
+      grad.addColorStop(0, 'hsla('+hue+',90%,62%,'+n.alpha+')');
+      grad.addColorStop(1, 'hsla('+hue+',90%,62%,0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0,0,W,H);
+    });
+
+    // starfield — bright, twinkling, tinted with the same shifting hues
+    stars.forEach(s=>{
+      if(!reduced){
+        s.y += s.drift;
+        if(s.y > H+4){ s.y = -4; s.x = Math.random()*W; }
+      }
+      const twinkle = reduced ? 1 : (0.55 + Math.sin(tt*s.twinkleSpeed + s.phase)*0.45);
+      ctx.globalAlpha = s.baseAlpha * twinkle;
+      ctx.fillStyle = 'hsl('+s.hue+',80%,88%)';
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+
+    // hue-shifting wave bands — bold, clearly visible, glowing
+    bands.forEach(b=>{
+      const baseY = b.yFrac * H;
+      const ampPx = b.amp * H * 0.09;
+      ctx.beginPath();
+      for(let x=0; x<=W; x += 6*dpr){
+        const p = x / W;
+        const y = baseY
+          + Math.sin(p*b.freq*Math.PI*2 + tt*b.speed + b.phase) * ampPx
+          + Math.sin(p*b.freq*4.3 - tt*b.speed*1.6 + b.phase) * ampPx * 0.22
+          + Math.sin(tt*b.wobbleFreq) * ampPx * 0.15;
+        x===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+      }
+      const hue = (b.hue + tt*b.hueSpeed) % 360;
+      const strokeColor = 'hsl('+hue+',95%,68%)';
+      ctx.lineWidth = 1.8 * dpr;
+      ctx.strokeStyle = strokeColor;
+      ctx.globalAlpha = b.alpha;
+      if(!reduced){ ctx.shadowColor = strokeColor; ctx.shadowBlur = 16*dpr; }
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+    });
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  resize();
+  addEventListener('resize', resize);
+
+  if(reduced){
+    new MutationObserver(drawFrame).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawFrame);
+  } else {
+    registerTick(()=>{ t += 0.012; drawFrame(); });
+  }
+})();
+
+/* ================= FIRE ASH CURSOR TRAIL ================= */
+(function initFireAsh(){
+  if(reduced) return; // pure motion effect — skip it for reduced-motion users
+  if(!matchMedia('(hover: hover) and (pointer: fine)').matches) return; // mouse/trackpad only — a touch trail just chases scroll gestures
+
+  const canvas = $('#fireAshCanvas');
+  const ctx = canvas.getContext('2d');
+  const MAX_DPR = 2;
+  const MAX_PARTICLES = 220;
+  const GLOW_STOPS = 8; // pre-rendered glow bitmaps, one per color stage — swaps per-particle shadowBlur for a cheap drawImage
+  let dpr = 1, W, H, particles = [], lastX = null, lastY = null, glowSprites = [];
+
+  // 0 = white-hot spark → orange/red ember → cooled grey ash
+  function colorForAge(frac){
+    let r,g,b;
+    if(frac < 0.35){
+      const k = frac/0.35;
+      r = 255; g = 245 - k*75; b = 220 - k*180;
+    } else if(frac < 0.65){
+      const k = (frac-0.35)/0.30;
+      r = 255; g = 170 - k*90; b = 40 - k*20;
+    } else {
+      const k = (frac-0.65)/0.35;
+      r = 255 - k*135; g = 80 - k*20; b = 20 + k*60;
+    }
+    return [Math.round(r), Math.round(g), Math.round(b)];
+  }
+
+  function buildGlowSprites(){
+    const size = 64;
+    glowSprites = Array.from({length: GLOW_STOPS}, (_, i) => {
+      const [r,g,b] = colorForAge(i/(GLOW_STOPS-1)*0.6); // glow only spans the hot 0–0.6 range of life
+      const off = document.createElement('canvas');
+      off.width = off.height = size;
+      const octx = off.getContext('2d');
+      const grad = octx.createRadialGradient(size/2,size/2,0, size/2,size/2,size/2);
+      grad.addColorStop(0, 'rgba('+r+','+g+','+b+',0.95)');
+      grad.addColorStop(1, 'rgba('+r+','+g+','+b+',0)');
+      octx.fillStyle = grad;
+      octx.beginPath(); octx.arc(size/2,size/2,size/2,0,Math.PI*2); octx.fill();
+      return off;
+    });
+  }
+  buildGlowSprites();
+
+  function resize(){
+    dpr = Math.min(devicePixelRatio||1, MAX_DPR);
+    W = canvas.width = innerWidth * dpr;
+    H = canvas.height = innerHeight * dpr;
+  }
+  resize();
+  addEventListener('resize', resize);
+
+  function spawn(x, y){
+    if(particles.length >= MAX_PARTICLES) return;
+    particles.push({
+      x, y,
+      vx: (Math.random()-0.5)*0.5*dpr,
+      vy: -(Math.random()*0.6 + 0.5)*dpr,
+      life: 0,
+      maxLife: Math.random()*50 + 45,
+      size: (Math.random()*2.2 + 1.4)*dpr,
+      sway: Math.random()*Math.PI*2,
+      swaySpeed: Math.random()*0.15 + 0.05
+    });
+  }
+  emberBurst = (x, y, count) => {
+    for(let i=0; i<count; i++) spawn(x*dpr + (Math.random()-0.5)*10*dpr, y*dpr + (Math.random()-0.5)*10*dpr);
+  };
+
+  function onMove(e){
+    const x = e.clientX*dpr, y = e.clientY*dpr;
+    if(lastX === null){ lastX = x; lastY = y; }
+    const dx = x-lastX, dy = y-lastY;
+    const dist = Math.hypot(dx,dy);
+    const spacing = 6*dpr;
+    const steps = Math.min(Math.floor(dist/spacing), 6);
+    for(let i=0; i<steps; i++){
+      const px = lastX + dx*(i/steps);
+      const py = lastY + dy*(i/steps);
+      spawn(px + (Math.random()-0.5)*6*dpr, py + (Math.random()-0.5)*6*dpr);
+    }
+    lastX = x; lastY = y;
+  }
+  addEventListener('pointermove', onMove, {passive:true});
+  addEventListener('pointerdown', e=>{
+    for(let i=0;i<5;i++) spawn(e.clientX*dpr + (Math.random()-0.5)*8*dpr, e.clientY*dpr + (Math.random()-0.5)*8*dpr);
+  }, {passive:true});
+
+  function drawFrame(){
+    if(document.hidden) return;
+    ctx.clearRect(0,0,W,H);
+    ctx.globalCompositeOperation = 'lighter';
+    for(let i=particles.length-1; i>=0; i--){
+      const p = particles[i];
+      p.life++;
+      if(p.life >= p.maxLife){ particles.splice(i,1); continue; }
+      const frac = p.life/p.maxLife;
+      p.x += p.vx + Math.sin(p.life*p.swaySpeed + p.sway)*0.3*dpr;
+      p.y += p.vy * (1 - frac*0.6);
+      p.vy *= 0.985;
+      const alpha = frac < 0.1 ? frac/0.1 : Math.pow(1-frac, 1.4);
+      const size = p.size * (1 - frac*0.4);
+      if(frac < 0.6){
+        const sprite = glowSprites[clamp(Math.round(frac/0.6*(GLOW_STOPS-1)), 0, GLOW_STOPS-1)];
+        const glowSize = size*6;
+        ctx.globalAlpha = alpha*0.8;
+        ctx.drawImage(sprite, p.x-glowSize/2, p.y-glowSize/2, glowSize, glowSize);
+      }
+      const [r,g,b] = colorForAge(frac);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = 'rgb('+r+','+g+','+b+')';
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, size, 0, Math.PI*2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  registerTick(drawFrame);
+})();
+
+/* ================= AI BUDDY (roaming assistant that transforms and chases the cursor) ================= */
+(function initAIBuddy(){
+  if(!matchMedia('(hover: hover) and (pointer: fine)').matches) return; // needs a real cursor to roam with
+
+  const root = $('#aiBuddy'), orb = $('#aiBuddyOrb'), bubble = $('#aiBuddyBubble');
+  const QUIPS = [
+    "still just predicting the next token",
+    "97% confident. citation needed.",
+    "beep boop, definitely not a stochastic parrot",
+    "context window's getting a little full, buddy",
+    "reticulating splines…",
+    "temperature: 0.9, regrets: several",
+    "not hallucinating. probably.",
+    "running on vibes and gradient descent",
+    "ctrl+Z is my love language",
+    "42% sure this is correct",
+    "i'd explain, but it wouldn't fit in your context window",
+    "have you tried reading the error message",
+    "compiling vibes…",
+    "no, i can't see your screen. yet.",
+    "this response was rated helpful by 3 raccoons",
+    "technically I'm just autocomplete with a chassis",
+    "vroom mode: engaged",
+    "there's more than one mode to me",
+    "robots in disguise. mostly disguise.",
+    "autobots — or whatever, rolling out"
+  ];
+  const EMOJI = { bot: '🤖', vehicle: '🏎️' };
+  const MORPH_MS = 380;
+  const ENTER_VEHICLE_SPEED = 6;   // px/tick of lag-catchup — roughly "cursor moving fast"
+  const EXIT_VEHICLE_SPEED = 1.2;
+  const MODE_COOLDOWN_MS = 700;    // don't flicker back and forth between modes
+
+  let mx = innerWidth/2, my = innerHeight/2, bx = mx, by = my;
+  let hasMoved = false, hideTimer = null, idleTimer = null;
+  let mode = 'bot', morphing = false, morphStart = 0, angle = 0, lastModeChange = 0;
+
+  function randomQuip(){ return QUIPS[Math.floor(Math.random()*QUIPS.length)]; }
+  function showQuip(text){
+    bubble.textContent = text;
+    bubble.classList.add('show');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(()=> bubble.classList.remove('show'), 3200);
+  }
+  function scheduleIdleQuip(){
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(()=>{ showQuip(randomQuip()); scheduleIdleQuip(); }, 9000 + Math.random()*6000);
+  }
+
+  function startMorph(next){
+    morphing = true;
+    morphStart = performance.now();
+    lastModeChange = morphStart;
+    setTimeout(()=>{ mode = next; orb.textContent = EMOJI[mode]; }, MORPH_MS/2);
+    burstEmbers(bx, by, 7);
+    if(Math.random() < 0.3) showQuip(randomQuip());
+  }
+
+  function onMove(e){
+    mx = e.clientX; my = e.clientY;
+    if(!hasMoved){
+      hasMoved = true; bx = mx; by = my;
+      root.classList.add('visible');
+      scheduleIdleQuip();
+    }
+    if(reduced){
+      bx = mx; by = my;
+      root.style.transform = 'translate('+(bx+18)+'px,'+(by+18)+'px)';
+    }
+  }
+  addEventListener('pointermove', onMove, {passive:true});
+  orb.addEventListener('click', ()=> showQuip(randomQuip()));
+
+  if(!reduced){
+    registerTick(()=>{
+      if(!hasMoved) return;
+      const dx = mx-bx, dy = my-by;
+      bx += dx*0.14; by += dy*0.14;
+      root.style.transform = 'translate('+(bx+18)+'px,'+(by+18)+'px)';
+
+      const speed = Math.hypot(dx,dy);
+      const now = performance.now();
+
+      if(!morphing){
+        if(mode==='bot' && speed > ENTER_VEHICLE_SPEED){
+          startMorph('vehicle');
+        } else if(mode==='vehicle' && speed < EXIT_VEHICLE_SPEED && now-lastModeChange > MODE_COOLDOWN_MS){
+          startMorph('bot');
+        }
+      }
+
+      if(speed > 0.6){
+        const target = Math.atan2(dy,dx)*180/Math.PI;
+        let d = target-angle;
+        d = ((d+180)%360+360)%360-180; // shortest angular distance, avoids spinning the long way round
+        angle += d*0.2;
+      }
+
+      let squash = 1;
+      if(morphing){
+        const p = clamp((now-morphStart)/MORPH_MS, 0, 1);
+        squash = 1 - Math.sin(p*Math.PI)*0.55; // quick squeeze-and-pop, standing in for a real transform flip
+        if(p >= 1) morphing = false;
+      }
+
+      const breathe = mode==='bot' ? 1+Math.sin(now*0.0025)*0.06 : 1;
+      const rot = mode==='vehicle' ? angle+180 : Math.sin(now*0.0012)*6; // +180: the emoji glyph faces left by default
+      orb.style.transform = 'rotate('+rot.toFixed(1)+'deg) scale('+squash.toFixed(3)+','+breathe.toFixed(3)+')';
+    });
+  }
+})();
+
+/* ================= CTA SCROLL ================= */
+$('#ctaTune').addEventListener('click', ()=> $('#ch-prompting').scrollIntoView({behavior: reduced?'auto':'smooth'}));
+$('#ctaFreq').addEventListener('click', ()=> $('#frequency').scrollIntoView({behavior: reduced?'auto':'smooth'}));
+new IntersectionObserver(es=>{ if(es[0].isIntersecting) Achievements.unlock('freq'); }, {threshold:0.4}).observe($('#frequency'));
+
+/* ================= "/" SHORTCUT TO CHAT ================= */
+document.addEventListener('keydown', e=>{
+  if(e.key !== '/') return;
+  const tag = document.activeElement && document.activeElement.tagName;
+  if(tag === 'INPUT' || tag === 'TEXTAREA') return;
+  e.preventDefault();
+  const chatIn = $('#chatIn');
+  chatIn.scrollIntoView({behavior: reduced?'auto':'smooth', block:'center'});
+  chatIn.focus();
+});
+
+/* ================= CH1: PROMPT CLARITY ANALYZER ================= */
+(function initPromptAnalyzer(){
+  const input = $('#paInput'), fill = $('#paMeterFill'), scoreNum = $('#paScoreNum'), tips = $('#paTips');
+  const VAGUE = ['somehow','better','nice','stuff','things','just make it','improve it','good','fix it','clean up'];
+  let unlocked = false;
+  function analyze(text){
+    const t = text.trim();
+    if(!t){ fill.style.width='0%'; scoreNum.textContent='0/100'; tips.innerHTML = '<li>Start typing to get feedback.</li>'; return; }
+    let score = 40;
+    const found = [];
+    const lower = t.toLowerCase();
+    VAGUE.forEach(w=>{ if(lower.includes(w)){ score -= 12; found.push('vague term: "'+w+'"'); } });
+    const words = t.split(/\s+/).filter(Boolean);
+    if(words.length < 6){ score -= 15; found.push('very short — add what "done" looks like'); }
+    if(!/[.?!]$/.test(t)) score -= 3;
+    if(/\d/.test(t)){ score += 8; }
+    if(/\b(so that|because|so it|to make sure)\b/i.test(t)){ score += 10; found.push('good — you stated the "why"'); }
+    if(/\b(like|e\.g\.|for example|such as)\b/i.test(t)){ score += 10; found.push('good — you gave an example'); }
+    if(/\b(don't|do not|avoid|without)\b/i.test(t)){ score += 8; found.push('good — you stated a constraint'); }
+    score = clamp(score, 4, 98);
+    fill.style.width = score+'%';
+    fill.style.background = score<40 ? 'var(--bad)' : score<70 ? 'var(--amber)' : 'var(--signal)';
+    scoreNum.textContent = score+'/100';
+    tips.innerHTML = found.length ? found.map(f=>'<li>'+f+'</li>').join('') : '<li>Reads as specific. Try adding a constraint or an example to push it further.</li>';
+    if(!unlocked && t.length > 15){ unlocked = true; Achievements.unlock('ch1'); }
+  }
+  input.addEventListener('input', e => analyze(e.target.value));
+})();
+
+/* ================= CH2: TOOL CALL SIMULATOR ================= */
+(function initToolCall(){
+  const steps = $$('#tcSteps .tc-step');
+  const btn = $('#tcRun');
+  let i = -1, running = false;
+  btn.addEventListener('click', ()=>{
+    if(running) return;
+    running = true;
+    steps.forEach(s=>s.classList.remove('active'));
+    i = -1;
+    btn.disabled = true; btn.textContent = 'Running…';
+    function step(){
+      i++;
+      if(i >= steps.length){
+        btn.disabled = false; btn.textContent = 'Run again ↺';
+        running = false;
+        Achievements.unlock('ch2');
+        return;
+      }
+      steps[i].classList.add('active');
+      setTimeout(step, 650);
+    }
+    step();
+  });
+})();
+
+/* ================= CH3: AGENT LOOP VISUALIZER ================= */
+(function initAgentLoop(){
+  const log = $('#alLog'), playBtn = $('#alPlay'), resetBtn = $('#alReset'), ring = $('#alRing');
+  const taskBtns = $$('#alTasks .al-task-btn');
+  const SCRIPTS = [
+    [
+      {t:'think', text:'read the failing test — expected 42, received undefined'},
+      {t:'act', text:'open src/sum.js and inspect the export'},
+      {t:'obs', text:'function returns nothing — missing return statement'},
+      {t:'think', text:'plan a one-line fix: add "return a + b"'},
+      {t:'act', text:'edit src/sum.js, add the return statement'},
+      {t:'obs', text:'edit applied'},
+      {t:'act', text:'re-run the test suite'},
+      {t:'obs', text:'1 passed, 0 failed — done'}
+    ],
+    [
+      {t:'think', text:'read the bug report — empty emails are being accepted at signup'},
+      {t:'act', text:'open src/signup.js and check the validation step'},
+      {t:'obs', text:'no check runs before the email gets saved'},
+      {t:'think', text:'plan a guard clause that rejects empty or malformed emails'},
+      {t:'act', text:'add the validation check and an error message'},
+      {t:'obs', text:'edit applied'},
+      {t:'act', text:'re-run the test suite'},
+      {t:'obs', text:'3 passed, 0 failed — done'}
+    ],
+    [
+      {t:'think', text:'read the report — /orders is taking 4.2s to respond'},
+      {t:'act', text:'open src/orders.js and check the database query'},
+      {t:'obs', text:'query has no index on customer_id — full table scan'},
+      {t:'think', text:'plan the fix: add an index, not a code rewrite'},
+      {t:'act', text:'add a migration that creates the index'},
+      {t:'obs', text:'migration applied'},
+      {t:'act', text:'re-run the timing check'},
+      {t:'obs', text:'/orders now responds in 90ms — done'}
+    ]
+  ];
+  let taskIndex = 0, running = false;
+  function reset(){
+    log.textContent = 'press play to start the loop…';
+    ring.textContent = 'cycle 0 of 2';
+    playBtn.disabled = false;
+  }
+  taskBtns.forEach(b=>{
+    b.addEventListener('click', ()=>{
+      if(running) return;
+      taskIndex = Number(b.dataset.task);
+      taskBtns.forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      reset();
+    });
+  });
+  playBtn.addEventListener('click', ()=>{
+    if(running) return;
+    running = true;
+    log.textContent = '';
+    playBtn.disabled = true;
+    taskBtns.forEach(b=>b.disabled = true);
+    let i = 0, cycle = 0;
+    const SCRIPT = SCRIPTS[taskIndex];
+    function step(){
+      if(i >= SCRIPT.length){
+        ring.textContent = 'cycle '+cycle+' of 2 — complete';
+        running = false;
+        playBtn.disabled = false;
+        taskBtns.forEach(b=>b.disabled = false);
+        Achievements.unlock('ch3');
+        return;
+      }
+      const s = SCRIPT[i];
+      if(s.t === 'think') cycle++;
+      ring.textContent = 'cycle '+cycle+' of 2';
+      const line = document.createElement('div');
+      line.className = s.t;
+      line.textContent = '['+s.t.toUpperCase()+'] '+s.text;
+      log.appendChild(line);
+      log.scrollTop = log.scrollHeight;
+      i++;
+      setTimeout(step, 550);
+    }
+    step();
+  });
+  resetBtn.addEventListener('click', reset);
+})();
+
+/* ================= CH4: CONTEXT METER ================= */
+(function initContextMeter(){
+  const meter = $('#cmMeter'), note = $('#cmNote');
+  const addConv = $('#cmAddConv'), addFile = $('#cmAddFile'), compact = $('#cmCompact');
+  const TOTAL = 20;
+  let sys = 3, conv = 0, files = 0;
+  function render(){
+    meter.innerHTML = '';
+    const segs = [
+      {cls:'sys', n:sys}, {cls:'conv', n:conv}, {cls:'files', n:files}
+    ];
+    segs.forEach(s=>{
+      if(s.n<=0) return;
+      const el = document.createElement('div');
+      el.className = 'cm-seg '+s.cls;
+      el.style.width = (s.n/TOTAL*100)+'%';
+      meter.appendChild(el);
+    });
+    const used = sys+conv+files;
+    const pct = used/TOTAL;
+    if(pct >= 1){
+      note.textContent = 'Window is full. The oldest conversation turns will be summarized to make room — that summarization step is "compaction."';
+      note.classList.add('warn');
+    } else if(pct > 0.75){
+      note.textContent = 'Getting full ('+used+'/'+TOTAL+'). Early details are at risk of being dropped or condensed soon.';
+      note.classList.add('warn');
+    } else {
+      note.textContent = 'Room to spare ('+used+'/'+TOTAL+' slots used).';
+      note.classList.remove('warn');
+    }
+    if(used >= TOTAL) Achievements.unlock('ch4');
+  }
+  addConv.addEventListener('click', ()=>{ if(sys+conv+files < TOTAL){ conv++; render(); } });
+  addFile.addEventListener('click', ()=>{ if(sys+conv+files < TOTAL){ files += 3; if(sys+conv+files>TOTAL) files = TOTAL-sys-conv; render(); } });
+  compact.addEventListener('click', ()=>{
+    if(conv <= 1) return;
+    conv = 1;
+    note.textContent = 'Older turns collapsed into a short summary — that freed-up space is what compaction buys you.';
+    note.classList.remove('warn');
+    render();
+    Achievements.unlock('ch4');
+  });
+  render();
+})();
+
+/* ================= CH5: SKILL / EXTENSION MATCHER ================= */
+(function initSkillMatcher(){
+  const cardsBox = $('#skCards'), traceBox = $('#skTrace'), runBtn = $('#skRun');
+  const taskBtns = $$('#skTasks .al-task-btn');
+  if(!cardsBox) return;
+
+  const SKILLS = [
+    {id:'review',  tag:'SKILL',            name:'code-review',    desc:"Loads your team's review checklist before commenting on a diff."},
+    {id:'dataviz', tag:'SKILL',            name:'dataviz',        desc:'Loads chart-design rules — color, scale, accessibility — before drawing anything.'},
+    {id:'github',  tag:'EXTENSION (MCP)',  name:'github-mcp',     desc:'Gives the model real tools: open an issue, read a PR, list commits.'},
+    {id:'explore', tag:'SUBAGENT',         name:'Explore agent',  desc:'A second, disposable agent whose only job is searching a big codebase.'}
+  ];
+
+  const TASKS = [
+    { match:'review', trace:[
+      {t:'scan',  text:'"review my PR" checked against every skill and extension description'},
+      {t:'match', text:"best match: the code-review skill's description"},
+      {t:'load',  text:'the review checklist and house style get loaded into context — temporarily'},
+      {t:'act',   text:'model reads the diff and applies the checklist (ordinary tool calls — same mechanic as Ch.2)'},
+      {t:'obs',   text:'comments posted; the checklist is dropped from context once the review is done'}
+    ]},
+    { match:'dataviz', trace:[
+      {t:'scan',  text:'"chart monthly signups" checked against every skill and extension description'},
+      {t:'match', text:"best match: the dataviz skill's description"},
+      {t:'load',  text:'color rules, accessible-contrast checks, and chart-shape guidance load into context'},
+      {t:'act',   text:'model writes the chart following those rules, using its normal code tools'},
+      {t:'obs',   text:'chart rendered; the rulebook is dropped from context once the file is written'}
+    ]},
+    { match:'github', trace:[
+      {t:'scan',  text:'"file a GitHub issue" checked against every skill and extension description'},
+      {t:'match', text:'no new instructions needed here — this needs a new capability, not a new recipe'},
+      {t:'act',   text:'create_issue({ title, body }) called directly through the GitHub extension'},
+      {t:'obs',   text:"issue #482 created — no skill was loaded, because none was needed"}
+    ]},
+    { match:'explore', trace:[
+      {t:'scan',  text:'"find every caller in a huge repo" checked against every skill and extension description'},
+      {t:'match', text:'best match: "search a lot of files, cheaply" — a job for a subagent, not the main thread'},
+      {t:'load',  text:'a fresh Explore agent spins up with just that one job and its own empty context'},
+      {t:'act',   text:'it greps and reads on its own, out of view of the main conversation'},
+      {t:'obs',   text:'it reports back a short summary — the main conversation never sees the raw search noise'}
+    ]}
+  ];
+
+  let taskIndex = 0;
+
+  function renderCards(){
+    cardsBox.innerHTML = '';
+    SKILLS.forEach(s=>{
+      const el = document.createElement('div');
+      el.className = 'sk-card' + (s.id === TASKS[taskIndex].match ? ' matched' : '');
+      el.dataset.id = s.id;
+      el.innerHTML = '<span class="sk-card-tag">'+s.tag+'</span><span class="sk-card-name">'+s.name+'</span><span class="sk-card-desc">'+s.desc+'</span>';
+      cardsBox.appendChild(el);
+    });
+  }
+
+  function resetTrace(){
+    traceBox.innerHTML = '';
+    runBtn.disabled = false;
+    runBtn.textContent = "Show how it's handled →";
+  }
+
+  taskBtns.forEach(b=>{
+    b.addEventListener('click', ()=>{
+      taskIndex = Number(b.dataset.task);
+      taskBtns.forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      renderCards();
+      resetTrace();
+    });
+  });
+
+  runBtn.addEventListener('click', ()=>{
+    if(runBtn.disabled) return;
+    const steps = TASKS[taskIndex].trace;
+    traceBox.innerHTML = '';
+    steps.forEach(s=>{
+      const el = document.createElement('div');
+      el.className = 'tc-step';
+      el.innerHTML = '<span class="tc-tag">'+s.t.toUpperCase()+'</span><span class="tc-body">'+s.text+'</span>';
+      traceBox.appendChild(el);
+    });
+    const els = $$('#skTrace .tc-step');
+    runBtn.disabled = true;
+    runBtn.textContent = 'Running…';
+    let i = -1;
+    function step(){
+      i++;
+      if(i >= els.length){
+        runBtn.disabled = false;
+        runBtn.textContent = 'Run again ↺';
+        Achievements.unlock('ch5');
+        return;
+      }
+      els[i].classList.add('active');
+      setTimeout(step, 650);
+    }
+    step();
+  });
+
+  renderCards();
+})();
+
+/* ================= CH6: PERMISSION CLASSIFIER ================= */
+(function initPermissionClassifier(){
+  const cards = $$('#pcCards .pc-card');
+  const scoreEl = $('#pcScore');
+  if(!cards.length) return;
+  let checked = 0;
+  cards.forEach(card=>{
+    const answer = card.dataset.answer;
+    const btns = Array.from(card.querySelectorAll('.pc-btn'));
+    const reason = card.querySelector('.pc-reason');
+    btns.forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        if(btns.some(b=>b.disabled)) return;
+        const right = btn.dataset.g === answer;
+        btn.classList.add(right ? 'right' : 'wrong');
+        if(!right){
+          const correctBtn = btns.find(b=>b.dataset.g === answer);
+          correctBtn.classList.add('right');
+        }
+        btns.forEach(b=>b.disabled = true);
+        reason.classList.add('show');
+        checked++;
+        scoreEl.textContent = checked + ' / ' + cards.length + ' checked';
+        if(checked >= cards.length) Achievements.unlock('ch6');
+      });
+    });
+  });
+})();
+
+/* ================= CH7: VERIFY VS TRUST ================= */
+(function initVerification(){
+  const trustBtn = $('#vfTrust'), verifyBtn = $('#vfVerify'), trace = $('#vfTrace');
+  if(!trustBtn) return;
+
+  const TRUST_STEPS = [
+    {tag:'LATER', text:'Two days later: a bug report comes in — negative amounts crash checkout.', cls:'bad'},
+    {tag:'WHY', text:'The claim was never checked against that case — "passing" only covered what the original tests happened to cover.', cls:'bad'}
+  ];
+  const VERIFY_STEPS = [
+    {tag:'VERIFY', text:'re-running the test suite for real…'},
+    {tag:'RESULT', text:'3 passed, 1 failed — negative amounts still crash checkout', cls:'bad'},
+    {tag:'ACT', text:'model patches the actual gap: reject or correctly handle negative totals'},
+    {tag:'VERIFY', text:'re-running the test suite again…'},
+    {tag:'RESULT', text:'4 passed, 0 failed — now actually done', cls:'good'}
+  ];
+
+  function run(steps){
+    trustBtn.disabled = true; verifyBtn.disabled = true;
+    trace.innerHTML = '';
+    let i = -1;
+    function step(){
+      i++;
+      if(i >= steps.length){
+        trustBtn.disabled = false; verifyBtn.disabled = false;
+        Achievements.unlock('ch7');
+        return;
+      }
+      const s = steps[i];
+      const el = document.createElement('div');
+      el.className = 'tc-step active';
+      el.innerHTML = '<span class="tc-tag">'+s.tag+'</span><span class="tc-body'+(s.cls?' '+s.cls:'')+'">'+s.text+'</span>';
+      trace.appendChild(el);
+      setTimeout(step, 700);
+    }
+    step();
+  }
+
+  trustBtn.addEventListener('click', ()=> run(TRUST_STEPS));
+  verifyBtn.addEventListener('click', ()=> run(VERIFY_STEPS));
+})();
+
+/* ================= QUICK CHECKS (per-channel comprehension) ================= */
+(function initQuickChecks(){
+  $$('.qc').forEach(qc=>{
+    const chId = qc.dataset.ch;
+    const fb = qc.querySelector('.qc-fb');
+    const opts = Array.from(qc.querySelectorAll('.qc-opt'));
+    let solved = false;
+    opts.forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        if(solved) return;
+        const correct = btn.dataset.correct === 'true';
+        opts.forEach(o=>o.classList.remove('correct','wrong'));
+        btn.classList.add(correct ? 'correct' : 'wrong');
+        fb.textContent = btn.dataset.fb || '';
+        fb.classList.toggle('good', correct);
+        fb.classList.toggle('bad', !correct);
+        if(correct){
+          solved = true;
+          opts.forEach(o=>o.disabled = true);
+          Achievements.unlock('q'+chId);
+        }
+      });
+    });
+  });
+})();
+
+/* ================= OPERATOR CERTIFICATE ================= */
+(function initCertificate(){
+  const btn = $('#downloadCert');
+  if(!btn) return;
+  btn.addEventListener('click', async ()=>{
+    const state = Achievements.getState();
+    const list = Achievements.list;
+    const tuned = list.filter(a => a.id !== 'complete' && state[a.id]);
+    if(tuned.length === 0){
+      toast('NOT YET', 'Tune at least one channel first, then come back.');
+      return;
+    }
+    btn.disabled = true;
+    const seed = 'LISTENING-POST::' + Object.keys(state).filter(k=>state[k]).sort().join(',') + '::' + Date.now();
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(seed));
+    const hash = Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');
+
+    const canvas = document.createElement('canvas');
+    canvas.width = 720; canvas.height = 420;
+    const ctx = canvas.getContext('2d');
+    const dark = (document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+    const bg = dark ? '#0a0f16' : '#eef1f2', panel = dark ? '#121a24' : '#ffffff';
+    const hi = dark ? '#eef3f6' : '#10171d', lo = dark ? '#8fa0ac' : '#4d5a62', faint = dark ? '#546069' : '#8b969c';
+    const signal = dark ? '#52d1c2' : '#0f7a6e', amber = dark ? '#e8a457' : '#a8621f';
+
+    ctx.fillStyle = bg; ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle = panel; ctx.fillRect(28,28,canvas.width-56,canvas.height-56);
+    ctx.strokeStyle = signal; ctx.lineWidth = 1; ctx.strokeRect(28,28,canvas.width-56,canvas.height-56);
+
+    ctx.fillStyle = signal;
+    ctx.font = '11px ui-monospace, Consolas, monospace';
+    ctx.fillText('LISTENING POST · OPERATOR CERTIFICATE', 56, 68);
+
+    ctx.fillStyle = hi;
+    ctx.font = '28px Georgia, "Iowan Old Style", serif';
+    const total = list.filter(a=>a.id!=='complete').length;
+    ctx.fillText(tuned.length + ' / ' + total + ' channels tuned', 56, 108);
+
+    ctx.font = '13px ui-monospace, Consolas, monospace';
+    let y = 148;
+    list.filter(a=>a.id!=='complete').forEach(a=>{
+      ctx.fillStyle = state[a.id] ? amber : faint;
+      ctx.fillText((state[a.id] ? '[x] ' : '[ ] ') + a.label, 56, y);
+      y += 25;
+    });
+
+    const panelBottom = canvas.height - 28;
+    ctx.fillStyle = faint;
+    ctx.font = '10px ui-monospace, Consolas, monospace';
+    ctx.fillText('certificate id ' + hash.slice(0,20), 56, panelBottom-44);
+    ctx.fillText(new Date().toISOString().slice(0,19).replace('T',' ') + ' UTC', 56, panelBottom-28);
+    ctx.fillStyle = lo;
+    ctx.fillText('sha-256 of your unlocked channel set, generated on your device', 56, panelBottom-12);
+
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = 'listening-post-certificate-' + hash.slice(0,8) + '.png';
+    a.click();
+    btn.disabled = false;
+  });
+})();
+
+/* ================= SIMULATED CODER CHAT ================= */
+(function initAICoder(){
+  const log = $('#chatLog'), form = $('#chatForm'), input = $('#chatIn'), typing = $('#chatTyping');
+  const sendBtn = form.querySelector('button[type="submit"]');
+  function setBusy(busy){
+    input.disabled = busy;
+    sendBtn.disabled = busy;
+    if(!busy) input.focus();
+  }
+
+  const GLOSSARY = {
+    prompt: 'the instructions and question you send the model in one turn.',
+    token: 'a chunk of text (roughly ¾ of a word) — the unit models read and bill by.',
+    tool: 'a function you describe to the model so it can request structured actions instead of just talking.',
+    agent: 'a model wired into a loop that can act, observe results, and decide the next step on its own.',
+    context: 'everything visible to the model this turn: instructions, chat history, open files.',
+    compaction: 'summarizing older context to free up room once the window fills up.',
+    'system prompt': 'standing instructions set before the conversation starts, e.g. "you are a helpful coding assistant."',
+    hallucination: 'a confident-sounding answer that is factually wrong.',
+    'free tier': 'the no-payment version of a model or tool, usually rate-limited.',
+    skill: "a packaged set of instructions the model loads only when a task matches it — dropped again once the task's done.",
+    extension: "a plug-in (often an 'MCP server') that gives the model new tools to call — new capability, not new instructions.",
+    subagent: 'a separate, disposable agent spun up to do one job in its own context, then report back just a summary.',
+    permission: 'the pause before a risky action — deleting, force-pushing, messaging someone — so a human signs off first.',
+    verification: "actually checking a claimed result (re-running tests, reading the real diff) instead of trusting the model's summary.",
+    verify: "actually checking a claimed result (re-running tests, reading the real diff) instead of trusting the model's summary."
+  };
+
+  function escapeHtml(s){ return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+  function addMsg(from, html, opts){
+    opts = opts || {};
+    const row = document.createElement('div');
+    row.className = 'chat-msg' + (from==='you' ? ' user' : '');
+    const bubble = document.createElement('div');
+    bubble.className = 'chat-bubble' + (opts.trace ? ' trace' : '');
+    bubble.innerHTML = html;
+    const col = document.createElement('div');
+    const name = document.createElement('span');
+    name.className = 'chat-name';
+    name.textContent = from==='you' ? 'you' : 'simulated coder';
+    const avatar = document.createElement('span');
+    avatar.className = 'chat-avatar';
+    avatar.textContent = from==='you' ? 'Y' : 'AI';
+    col.appendChild(name); col.appendChild(bubble);
+    row.appendChild(avatar); row.appendChild(col);
+    log.appendChild(row);
+    log.scrollTop = log.scrollHeight;
+    return bubble;
+  }
+
+  function feedLines(){
+    return FEED.map(f=>'• '+f.name+' — '+(f.tag==='free'?'free tier':'open source')).join('<br>');
+  }
+
+  const AGENT_SCRIPT = task => [
+    {t:'think', text:'reading the request: "'+task+'"'},
+    {t:'act', text:'opening the relevant file(s) to find the cause'},
+    {t:'obs', text:'found where it breaks'},
+    {t:'think', text:'planning the smallest change that fixes it'},
+    {t:'act', text:'applying the change'},
+    {t:'obs', text:'re-running checks — passing'}
+  ];
+
+  function isTaskLike(t){
+    return /\b(fix|debug|implement|refactor|build|create|add|write|make|solve|resolve|ship|update|remove|delete|optimize)\b/i.test(t)
+        && /\b(bug|bugs|test|tests|error|errors|function|feature|code|script|page|api|endpoint|crash|file|component|class|method|module|query|issue)\b/i.test(t);
+  }
+
+  function runAgentTrace(task){
+    const steps = AGENT_SCRIPT(task);
+    const bubble = addMsg('ai', '', {trace:true});
+    let i = 0;
+    function step(){
+      if(i >= steps.length){
+        typing.style.visibility = 'hidden';
+        addMsg('ai', "That's the shape of it end to end. On a real task each of those lines would be an actual tool call, not a script — same loop as Channel 3 above.");
+        Achievements.unlock('console');
+        setBusy(false);
+        return;
+      }
+      const s = steps[i];
+      const line = document.createElement('div');
+      line.className = s.t;
+      line.textContent = '['+s.t.toUpperCase()+'] '+s.text;
+      bubble.appendChild(line);
+      log.scrollTop = log.scrollHeight;
+      i++;
+      setTimeout(step, 480);
+    }
+    typing.style.visibility = 'visible';
+    setTimeout(step, 350);
+  }
+
+  function respond(raw){
+    const t = raw.trim();
+    const low = t.toLowerCase();
+
+    if(isTaskLike(t)){ runAgentTrace(t); return; }
+
+    function reply(html){
+      typing.style.visibility = 'hidden';
+      addMsg('ai', html);
+      setBusy(false);
+    }
+
+    typing.style.visibility = 'visible';
+    setTimeout(()=>{
+      if(/^(hi|hey|hello|yo|sup)\b/.test(low)){
+        reply("Hey — what are you working on?");
+      } else if(/\bthank/.test(low)){
+        reply("Any time.");
+      } else if(/\b(free|which model|what model|models)\b/.test(low)){
+        reply(feedLines()+'<br><br>Full write-up is in the Frequency Log above.');
+      } else {
+        const termHit = Object.keys(GLOSSARY).find(k => low.includes(k));
+        if(termHit) reply('<b>'+termHit+'</b> — '+GLOSSARY[termHit]);
+        else reply("I don't have a scripted answer for that one. I know prompting, tools, agents, context, compaction, skills, extensions, subagents, permissions, verification, hallucinations, and free tiers — ask about any of those, or describe something to fix or build and I'll walk through it like an agent.");
+      }
+    }, 450 + Math.random()*350);
+  }
+
+  addMsg('ai', "I'm scripted, not a live model — but ask me about prompting, tools, agents, context, skills, permissions, or verification, or tell me to fix or build something and I'll show my work.");
+
+  let unlocked = false;
+  form.addEventListener('submit', e=>{
+    e.preventDefault();
+    const raw = input.value.trim();
+    if(!raw || input.disabled) return;
+    addMsg('you', escapeHtml(raw));
+    input.value = '';
+    setBusy(true);
+    respond(raw);
+    if(!unlocked){ unlocked = true; Achievements.unlock('console'); }
+  });
+})();
+})();
+</script>
+</body>
+</html>
